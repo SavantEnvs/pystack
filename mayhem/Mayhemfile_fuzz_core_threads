@@ -1,0 +1,12 @@
+project: savantenvs/pystack
+target: fuzz_core_threads
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_core_threads/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_core_threads
+    libfuzzer: true
+    timeout: 5
+    max_length: 4194304

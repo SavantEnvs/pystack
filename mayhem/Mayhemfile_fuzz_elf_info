@@ -1,0 +1,11 @@
+project: savantenvs/pystack
+target: fuzz_elf_info
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_elf_info/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_elf_info
+    libfuzzer: true
+    timeout: 5
